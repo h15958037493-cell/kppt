@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帝心蛙鸣：御花园的奇遇</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .refresh-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #00bcd4;
+            border-radius: 4px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .character-list,
+        .scene-list {
+            list-style: none;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .character-list li,
+        .scene-list li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .character-list li:before,
+        .scene-list li:before {
+            content: "•";
+            position: absolute;
+            left: 15px;
+            color: #00bcd4;
+        }
+        
+        .character-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .character-card .thumbnail.selected {
+            border-color: #00bcd4 !important;
+        }
+        
+        .character-card .image-option.selected {
+            background-color: #00bcd4 !important;
+            color: white !important;
+        }
+        
+        .character-card {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #ddd;
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .character-name {
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.9);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+        
+        .character-sound {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        
+        .character-edit {
+            cursor: pointer;
+        }
+        
+        .script-highlights {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+        }
+        
+        .highlight-item {
+            margin-bottom: 20px;
+        }
+        
+        .highlight-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #00bcd4;
+        }
+        
+        .highlight-description {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .art-style {
+            margin-bottom: 30px;
+        }
+        
+        .style-item {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .style-item:before {
+            content: "•";
+            position: absolute;
+            left: 15px;
+            color: #00bcd4;
+        }
+        
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .model-selector,
+        .aspect-ratio-selector {
+            display: flex;
+            align-items: center;
+        }
+        
+        .model-selector label,
+        .aspect-ratio-selector label {
+            margin-right: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .model-selector select,
+        .aspect-ratio-selector select {
+            background-color: #f5f5f5;
+            color: #000000;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        
+        .generate-btn {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .generate-btn span {
+            margin-right: 5px;
+        }
+        
+        .scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .scrollbar::-webkit-scrollbar-track {
+            background: #f5f5f5;
+        }
+        
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+        
+        .scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #bbb;
+        }
+        
+        /* 模态窗口样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            color: black;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .close {
+            color: #999;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .modal-body:has(.filter-tabs) {
+            display: block;
+        }
+        
+        .image-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .image-preview {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            max-height: 300px;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+        }
+        
+        .thumbnail-arrow {
+            width: 30px;
+            height: 60px;
+            background-color: #f5f5f5;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .thumbnail-arrow:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .thumbnail-arrow:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .thumbnail-grid {
+            display: flex;
+            gap: 10px;
+            overflow: hidden;
+            width: calc(4 * 80px + 3 * 10px);
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            flex-shrink: 0;
+        }
+        
+        .thumbnail.selected {
+            border-color: #00bcd4;
+        }
+        
+        .form-section {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background-color: white;
+            color: black;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00bcd4;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .radio-option {
+            padding: 8px 16px;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .radio-option.selected {
+            background-color: #00bcd4;
+            color: white;
+        }
+        
+        .voice-selector {
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .voice-preview {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .voice-preview button {
+            background-color: transparent;
+            border: none;
+            color: black;
+            cursor: pointer;
+        }
+        
+        .voice-info {
+            flex: 1;
+        }
+        
+        .voice-info .name {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        
+        .voice-info .desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .voice-switch {
+            cursor: pointer;
+            font-size: 20px;
+            padding: 5px;
+        }
+        
+        .voice-list {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .voice-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .voice-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .voice-item:last-child {
+            border-bottom: none;
+        }
+        
+        .voice-item-info {
+            flex: 1;
+        }
+        
+        .voice-item-name {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        
+        .voice-item-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .voice-item-play-btn {
+            background: #00bcd4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .voice-item-play-btn:hover {
+            background: #0097a7;
+        }
+        
+        .image-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .image-option {
+            flex: 1;
+            padding: 10px;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .image-option.selected {
+            background-color: #00bcd4;
+            color: white;
+        }
+        
+        .upload-box {
+            margin-top: 15px;
+        }
+        
+        .prompt-box {
+            margin-top: 15px;
+            position: relative;
+        }
+        
+        .prompt-box textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background-color: white;
+            color: black;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 10px;
+        }
+        
+        .prompt-box-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .add-reference-btn {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .add-reference-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .generate-btn-small {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn.cancel {
+            background-color: #f5f5f5;
+            color: black;
+            border: 1px solid #ddd;
+        }
+        
+        .btn.apply {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+        }
+        
+        .add-reference-option:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .material-item.selected {
+            border-color: #00bcd4;
+            background-color: rgba(0, 188, 212, 0.1);
+        }
+        
+        .material-item:hover {
+            border-color: #00bcd4;
+        }
+        
+        .btn.apply:hover {
+            opacity: 0.8;
+        }
+        
+        .generate-btn-small:hover {
+            opacity: 0.8;
+        }
+        
+        .scene-box {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .character-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .character-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        
+        .character-name-input {
+            flex: 0 0 auto;
+            min-width: 120px;
+            max-width: 200px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .character-desc-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 0;
+        }
+        
+        .character-name-input:focus,
+        .character-desc-input:focus {
+            outline: none;
+            border-color: #00bcd4;
+        }
+        
+        .delete-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .delete-btn:hover {
+            background-color: #ff3742;
+        }
+        
+        .add-character-container {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 10px;
+        }
+        
+        .add-btn {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .add-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .generate-storyboard-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .generate-storyboard-btn {
+            background-color: #70a1ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(112, 161, 255, 0.3);
+        }
+        
+        .generate-storyboard-btn:hover {
+            background-color: #5f96ff;
+        }
+        
+        .upload-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .upload-btn {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .upload-btn:hover {
+            background-color: #00a5bb;
+        }
+        
+        .delete-image-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .delete-image-btn:hover {
+            background-color: #ff3742;
+        }
+        
+        .delete-shot-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .delete-shot-btn:hover {
+            background-color: #ff3742;
+        }
+        
+        .insert-shot-btn {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .insert-shot-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .shot-buttons {
+            display: none;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .edit-shot-btn {
+            background-color: #ffa502;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .edit-shot-btn:hover {
+            background-color: #e69500;
+        }
+        
+        .add-shot-container {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+        
+        .add-shot-btn {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .add-shot-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .scene-box:hover .add-shot-btn {
+            display: inline-block;
+        }
+        
+        .scene-box:hover .shot-buttons {
+            display: flex;
+        }
+        
+        .shot-buttons.editing {
+            display: flex !important;
+        }
+        
+        .format-selector {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .format-btn {
+            background-color: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .format-btn:hover {
+            background-color: #e0e0e0;
+            border-color: #ccc;
+        }
+        
+        .format-btn.selected {
+            background-color: #00bcd4;
+            color: white;
+            border-color: #00bcd4;
+        }
+        
+        .filter-tabs {
+            align-items: flex-start !important;
+        }
+        
+        .filter-tab {
+            flex-shrink: 0 !important;
+            height: auto !important;
+            align-self: flex-start !important;
+        }
+        
+        .filter-tab.active {
+            background-color: #f0f0f0 !important;
+            border-color: #ccc !important;
+        }
+        
+        .filter-tab:hover {
+            background-color: #fafafa !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+                <div class="logo">
+                    <div class="logo-icon">📱</div>
+                    <div class="logo-text">
+                        <h1>帝心蛙鸣：御花园的奇遇</h1>
+                        <p>内容由 AI 生成</p>
+                    </div>
+                </div>
+                <div class="refresh-btn">🔄</div>
+            </header>
+        
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🎨</div>
+                <div class="section-title">美术风格</div>
+            </div>
+            <div class="art-style">
+
+                <div class="style-item">
+                    <div class="editable-content" contenteditable="true" style="display: inline-block; min-width: 300px; padding: 5px; border-radius: 4px;">采用简洁明快的扁平化设计，色彩以清新的蓝绿色为主调，搭配温暖的橙色和柔和的粉色，营造健康、积极、专业的视觉氛围。图文结合清晰易懂，重点信息突出，便于快速理解和记忆。字体选用圆润友好的无衬线字体，增强亲和力。整体风格简洁大方，符合健康科普的专业性和亲和力要求。</div>
+                    <button class="save-btn" style="display: none; background-color: #00bcd4; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 12px; margin-left: 10px; cursor: pointer;">确定</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📜</div>
+                <div class="section-title">知识要点</div>
+            </div>
+            
+            <div class="script-highlights" contenteditable="true">
+                <h3 contenteditable="true">健康科普宣教</h3>
+                <div class="highlight-item">
+                    <div class="highlight-title" contenteditable="true">知识点1：健康饮食的重要性</div>
+                    <div class="highlight-description" contenteditable="true">均衡营养是健康的基础。建议每天摄入五大类食物：谷物、蔬菜、水果、蛋白质和乳制品。控制油盐糖的摄入量，保持适量饮水，养成规律进餐的好习惯。</div>
+                    <div class="highlight-description" contenteditable="true">表现形式：采用图文并茂的形式，使用食物金字塔图示，配合色彩鲜明的食物图片，制作简短的动画视频展示健康餐盘搭配，设置互动问答环节帮助观众理解营养比例。</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-title" contenteditable="true">知识点2：科学运动指南</div>
+                    <div class="highlight-description" contenteditable="true">每周至少进行150分钟中等强度有氧运动，如快走、游泳、骑自行车等。每周进行2-3次肌肉力量训练，增强肌肉力量和骨密度。运动前后做好热身和拉伸，避免运动损伤。</div>
+                    <div class="highlight-description" contenteditable="true">表现形式：使用人体运动示意图，制作运动动作演示视频，设计运动强度对照表，提供个性化运动计划模板，设置打卡激励机制鼓励坚持运动。</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-title" contenteditable="true">知识点3：心理健康维护</div>
+                    <div class="highlight-description" contenteditable="true">保持积极乐观的心态，学会压力管理。保证充足睡眠，成年人每天7-9小时。建立良好的人际关系，适当参与社交活动。遇到心理困扰时，及时寻求专业帮助。</div>
+                    <div class="highlight-description" contenteditable="true">表现形式：采用情景剧形式展示心理调适方法，使用数据图表展示睡眠质量与工作效率的关系，设计心理自测问卷，提供冥想放松音频资源，设置专家在线答疑环节。</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🎬</div>
+                <div class="section-title">剧本表现形式</div>
+            </div>
+            <div class="script-highlights" contenteditable="true">
+                <div class="highlight-item">
+                    <div class="highlight-description" contenteditable="true">由一位主播或专家面对镜头进行讲解，语言简洁明了，重点突出。配合PPT或图示辅助说明，适合传递专业知识和权威信息。观众可以直接看到讲解者的表情和肢体语言，增强信任感和亲和力。</div>
+                </div>
+                <div class="format-selector">
+                    <button class="format-btn selected" data-format="single">单人口播</button>
+                    <button class="format-btn" data-format="radio">电台形式</button>
+                    <button class="format-btn" data-format="drama">剧情形式</button>
+                    <button class="format-btn" data-format="interview">访谈形式</button>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">👥</div>
+                <div class="section-title">主体列表</div>
+            </div>
+            
+            <div class="character-grid">
+                <div class="character-card" style="padding: 8px; background: white;">
+                    <div style="display: flex; gap: 12px;">
+                        <div style="flex: 0 0 360px;">
+                            <div style="background: #f5f5f5; border-radius: 3px; padding: 16px; margin-bottom: 12px;">
+                                <div style="aspect-ratio: 4/3; overflow: hidden;">
+                                    <img id="previewImage1" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20in%20red%20dragon%20robe%2C%20regal%2C%20elegant%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="预览图" style="width: 100%; height: 100%; object-fit: cover; border-radius: 3px;">
+                                </div>
+                            </div>
+                            <div class="thumbnail-container">
+                                <button class="thumbnail-arrow left" id="thumbnailLeft1">&lt;</button>
+                                <div class="thumbnail-grid" id="thumbnailGrid1">
+                                    <img class="thumbnail selected" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20in%20red%20dragon%20robe%2C%20regal%2C%20elegant%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="缩略图1" style="width: 80px; height: 60px; object-fit: cover; border-radius: 2px; cursor: pointer; border: 2px solid transparent;">
+                                    <img class="thumbnail" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20in%20green%20gauze%20dress%2C%20free%20spirited%2C%20natural%20background%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="缩略图2" style="width: 80px; height: 60px; object-fit: cover; border-radius: 2px; cursor: pointer; border: 2px solid transparent;">
+                                    <img class="thumbnail" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20green%20frog%20on%20lotus%20leaf%2C%20peaceful%2C%20pond%20background%2C%20digital%20painting&amp;image_size=square_hd" alt="缩略图3" style="width: 80px; height: 60px; object-fit: cover; border-radius: 2px; cursor: pointer; border: 2px solid transparent;">
+                                    <img class="thumbnail" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20maid%20in%20purple%20dress%2C%20loyal%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="缩略图4" style="width: 80px; height: 60px; object-fit: cover; border-radius: 2px; cursor: pointer; border: 2px solid transparent;">
+                                    <img class="thumbnail" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Chinese%20imperial%20garden%20pond%2C%20lotus%20leaves%2C%20willow%20trees%2C%20peaceful%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="缩略图5" style="width: 80px; height: 60px; object-fit: cover; border-radius: 2px; cursor: pointer; border: 2px solid transparent;">
+                                </div>
+                                <button class="thumbnail-arrow right" id="thumbnailRight1">&gt;</button>
+                            </div>
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="form-group" style="margin-bottom: 8px;">
+                                <label style="display: block; margin-bottom: 3px; font-weight: bold; font-size: 12px;">名称</label>
+                                <input type="text" value="女帝-龙袍装" style="width: 100%; padding: 5px 7px; border: 1px solid #ddd; border-radius: 2px; font-size: 11px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 8px; position: relative;">
+                                <label style="display: block; margin-bottom: 3px; font-weight: bold; font-size: 12px;">音色</label>
+                                <div class="voice-selector">
+                                    <div class="voice-preview" style="display: flex; align-items: center; gap: 6px; padding: 6px; background: #f5f5f5; border-radius: 2px; cursor: pointer;">
+                                        <button class="voice-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                        <div class="voice-info" style="flex: 1;">
+                                            <div class="name" style="font-weight: bold; font-size: 12px;">做好御姐</div>
+                                            <div class="desc" style="font-size: 10px; color: #666;">女性/青年/普通话</div>
+                                        </div>
+                                        <div class="voice-switch" style="font-size: 14px;">⇄</div>
+                                    </div>
+                                    <div class="voice-list" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #ddd; border-radius: 4px; max-height: 300px; overflow-y: auto; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                        <div class="voice-item" data-name="做好御姐" data-desc="女性/青年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                            <div class="voice-item-info" style="flex: 1;">
+                                                <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">做好御姐</div>
+                                                <div class="voice-item-desc" style="font-size: 11px; color: #666;">女性/青年/普通话</div>
+                                            </div>
+                                            <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                        </div>
+                                        <div class="voice-item" data-name="温柔女声" data-desc="女性/青年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                            <div class="voice-item-info" style="flex: 1;">
+                                                <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">温柔女声</div>
+                                                <div class="voice-item-desc" style="font-size: 11px; color: #666;">女性/青年/普通话</div>
+                                            </div>
+                                            <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                        </div>
+                                        <div class="voice-item" data-name="活力少女" data-desc="女性/少年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                            <div class="voice-item-info" style="flex: 1;">
+                                                <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">活力少女</div>
+                                                <div class="voice-item-desc" style="font-size: 11px; color: #666;">女性/少年/普通话</div>
+                                            </div>
+                                            <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                        </div>
+                                        <div class="voice-item" data-name="沉稳男声" data-desc="男性/中年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                            <div class="voice-item-info" style="flex: 1;">
+                                                <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">沉稳男声</div>
+                                                <div class="voice-item-desc" style="font-size: 11px; color: #666;">男性/中年/普通话</div>
+                                            </div>
+                                            <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                        </div>
+                                        <div class="voice-item" data-name="阳光少年" data-desc="男性/少年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                            <div class="voice-item-info" style="flex: 1;">
+                                                <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">阳光少年</div>
+                                                <div class="voice-item-desc" style="font-size: 11px; color: #666;">男性/少年/普通话</div>
+                                            </div>
+                                            <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                        </div>
+                                        <div class="voice-item" data-name="知性女声" data-desc="女性/中年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s;">
+                                            <div class="voice-item-info" style="flex: 1;">
+                                                <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">知性女声</div>
+                                                <div class="voice-item-desc" style="font-size: 11px; color: #666;">女性/中年/普通话</div>
+                                            </div>
+                                            <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 8px;">
+                                <label style="display: block; margin-bottom: 3px; font-weight: bold; font-size: 12px;">形象</label>
+                                <div class="image-options" style="display: flex; gap: 6px; margin-bottom: 6px;">
+                                    <div class="image-option selected" style="flex: 1; padding: 6px; border-radius: 2px; background-color: #00bcd4; color: white; text-align: center; cursor: pointer; font-weight: bold; font-size: 12px;" data-type="ai">AI生成</div>
+                                    <div class="image-option" style="flex: 1; padding: 6px; border-radius: 2px; background-color: #f5f5f5; text-align: center; cursor: pointer; font-weight: bold; font-size: 12px;" data-type="library">素材库添加</div>
+                                    <div class="image-option" style="flex: 1; padding: 6px; border-radius: 2px; background-color: #f5f5f5; text-align: center; cursor: pointer; font-weight: bold; font-size: 12px;" data-type="upload">本地上传</div>
+                                </div>
+                                <div class="upload-box" id="uploadBox1" style="display: none;">
+                                    <input type="file" id="imageUpload1" accept="image/*" style="display: none;">
+                                    <button class="upload-btn" onclick="document.getElementById('imageUpload1').click()" style="background-color: #f5f5f5; color: #333; border: none; border-radius: 2px; padding: 8px 16px; cursor: pointer; font-weight: bold; font-size: 12px;">上传图片</button>
+                                </div>
+                                <div class="prompt-box" id="promptBox1">
+                                    <textarea placeholder="输入AI生成提示词" style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 2px; resize: vertical; min-height: 55px; margin-bottom: 6px; font-size: 11px;">3D卡通，全景，正面拍摄，护士，女性，青年，亚洲人，马尾辫，棕色头发，微笑的表情，黑色瞳孔，穿着粉色护士服，带有绿色和蓝色心形图案，粉色护士帽，白色鞋子，姿态：站立。</textarea>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button class="add-reference-btn" style="background-color: #2ed573; color: white; border: none; border-radius: 2px; padding: 6px 12px; cursor: pointer; font-weight: bold; font-size: 11px;">添加参考图</button>
+                                        <button style="background-color: #00bcd4; color: white; border: none; border-radius: 2px; padding: 6px 12px; cursor: pointer; font-weight: bold; font-size: 11px;">生成</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📝</div>
+                <div class="section-title">分镜剧本</div>
+            </div>
+            <div class="script-highlights" contenteditable="true">
+                <h3 contenteditable="true">剧本摘要</h3>
+
+                
+                <div class="scene-box">
+                    <div class="highlight-item">
+                        <div class="highlight-title" contenteditable="true">场景1: 御花园池塘</div>
+                        <div class="script-scene">
+                            <div class="highlight-item" style="display: flex; gap: 20px; align-items: flex-start;">
+                                <div style="flex: 1;">
+                                    <div class="highlight-title" contenteditable="false">分镜01-1</div>
+                                    <div style="padding-left: 30px;" contenteditable="false">
+                                        <div>画面描述：女帝（龙袍装）站在御花园池塘边，神情冷竣。一只翠绿色的小青蛙蹲在池塘中央的一片荷叶上。</div>
+                                        <div>运镜调度：<select class="camera-movement-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option value="固定镜头">固定镜头</option>
+                                            <option value="推镜头">推镜头</option>
+                                            <option value="拉镜头">拉镜头</option>
+                                            <option value="摇镜头">摇镜头</option>
+                                            <option value="移镜头">移镜头</option>
+                                            <option value="跟镜头">跟镜头</option>
+                                            <option value="升降镜头">升降镜头</option>
+                                            <option value="变焦镜头">变焦镜头</option>
+                                            <option value="自定义">自定义</option>
+                                        </select><input type="text" class="custom-movement-input" placeholder="输入自定义运镜" style="display: none; margin-left: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;"></div>
+                                        <div>配音角色：<select class="voice-role-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option>旁白</option>
+                                            <option>女帝</option>
+                                            <option>小青蛙</option>
+                                            <option>孙悟空</option>
+                                        </select></div>
+                                        <div>台词内容：权倾天下的女帝，在御花园偶遇一只平凡的小青蛙。</div>
+                                    </div>
+                                    <div class="shot-buttons">
+                                        <button class="edit-shot-btn">编辑</button>
+                                        <button class="insert-shot-btn">插入分镜</button>
+                                        <button class="delete-shot-btn">删除分镜</button>
+                                    </div>
+                                </div>
+                                <div class="reference-image-section" style="width: 200px; min-width: 200px;">
+                                    <div style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">参考图</div>
+                                    <div class="reference-image-container" style="width: 100%; height: 150px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; background-color: #f5f5f5; margin-bottom: 10px; overflow: hidden; position: relative;">
+                                        <img class="reference-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20standing%20by%20imperial%20garden%20pond%2C%20frog%20on%20lotus%20leaf%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="参考图" style="max-width: 100%; max-height: 100%; display: block;">
+                                        <span class="no-image-text" style="color: #999; font-size: 12px; display: none;">无参考图</span>
+                                        <div class="image-actions" style="position: absolute; top: 10px; right: 10px; display: none; gap: 5px;">
+                                            <button class="view-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">👁️</button>
+                                            <button class="edit-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">✏️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="highlight-item" style="display: flex; gap: 20px; align-items: flex-start;">
+                                <div style="flex: 1;">
+                                    <div class="highlight-title" contenteditable="false">分镜01-2</div>
+                                    <div style="padding-left: 30px;" contenteditable="false">
+                                        <div>画面描述：小青蛙蹲在荷叶上，眼睛圆溜溜地看着前方。</div>
+                                        <div>运镜调度：<select class="camera-movement-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option value="固定镜头">固定镜头</option>
+                                            <option value="推镜头">推镜头</option>
+                                            <option value="拉镜头">拉镜头</option>
+                                            <option value="摇镜头">摇镜头</option>
+                                            <option value="移镜头">移镜头</option>
+                                            <option value="跟镜头">跟镜头</option>
+                                            <option value="升降镜头">升降镜头</option>
+                                            <option value="变焦镜头">变焦镜头</option>
+                                            <option value="自定义">自定义</option>
+                                        </select><input type="text" class="custom-movement-input" placeholder="输入自定义运镜" style="display: none; margin-left: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;"></div>
+                                        <div>配音角色：<select class="voice-role-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option>旁白</option>
+                                            <option>女帝</option>
+                                            <option>小青蛙</option>
+                                            <option>孙悟空</option>
+                                        </select></div>
+                                        <div>台词内容：它小小的身躯，似乎藏着无尽的自由。</div>
+                                    </div>
+                                    <div class="shot-buttons">
+                                        <button class="edit-shot-btn">编辑</button>
+                                        <button class="insert-shot-btn">插入分镜</button>
+                                        <button class="delete-shot-btn">删除分镜</button>
+                                    </div>
+                                </div>
+                                <div class="reference-image-section" style="width: 200px; min-width: 200px;">
+                                    <div style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">参考图</div>
+                                    <div class="reference-image-container" style="width: 100%; height: 150px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; background-color: #f5f5f5; margin-bottom: 10px; overflow: hidden; position: relative;">
+                                        <img class="reference-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20green%20frog%20sitting%20on%20lotus%20leaf%2C%20big%20round%20eyes%20looking%20forward%2C%20peaceful%20pond%20background%2C%20digital%20painting&image_size=square_hd" alt="参考图" style="max-width: 100%; max-height: 100%; display: block;">
+                                        <span class="no-image-text" style="color: #999; font-size: 12px; display: none;">无参考图</span>
+                                        <div class="image-actions" style="position: absolute; top: 10px; right: 10px; display: none; gap: 5px;">
+                                            <button class="view-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">👁️</button>
+                                            <button class="edit-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">✏️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="highlight-item" style="display: flex; gap: 20px; align-items: flex-start;">
+                                <div style="flex: 1;">
+                                    <div class="highlight-title" contenteditable="false">分镜01-3</div>
+                                    <div style="padding-left: 30px;" contenteditable="false">
+                                        <div>画面描述：女帝的手轻轻伸向小青蛙，小青蛙没有躲避，反而跳上了她的掌心。</div>
+                                        <div>运镜调度：<select class="camera-movement-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option value="固定镜头">固定镜头</option>
+                                            <option value="推镜头">推镜头</option>
+                                            <option value="拉镜头">拉镜头</option>
+                                            <option value="摇镜头">摇镜头</option>
+                                            <option value="移镜头">移镜头</option>
+                                            <option value="跟镜头">跟镜头</option>
+                                            <option value="升降镜头">升降镜头</option>
+                                            <option value="变焦镜头">变焦镜头</option>
+                                            <option value="自定义">自定义</option>
+                                        </select><input type="text" class="custom-movement-input" placeholder="输入自定义运镜" style="display: none; margin-left: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;"></div>
+                                        <div>配音角色：<select class="voice-role-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option>旁白</option>
+                                            <option>女帝</option>
+                                            <option>小青蛙</option>
+                                            <option>孙悟空</option>
+                                        </select></div>
+                                        <div>台词内容：这一刻，女帝的眼中闪过一丝温柔，仿佛找到了久违的纯真。</div>
+                                    </div>
+                                    <div class="shot-buttons">
+                                        <button class="edit-shot-btn">编辑</button>
+                                        <button class="insert-shot-btn">插入分镜</button>
+                                        <button class="delete-shot-btn">删除分镜</button>
+                                    </div>
+                                </div>
+                                <div class="reference-image-section" style="width: 200px; min-width: 200px;">
+                                    <div style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">参考图</div>
+                                    <div class="reference-image-container" style="width: 100%; height: 150px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; background-color: #f5f5f5; margin-bottom: 10px; overflow: hidden; position: relative;">
+                                        <img class="reference-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=empress%20hand%20gently%20reaching%20out%20to%20frog%2C%20frog%20jumping%20onto%20her%20palm%2C%20gentle%20moment%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="参考图" style="max-width: 100%; max-height: 100%; display: block;">
+                                        <span class="no-image-text" style="color: #999; font-size: 12px; display: none;">无参考图</span>
+                                        <div class="image-actions" style="position: absolute; top: 10px; right: 10px; display: none; gap: 5px;">
+                                            <button class="view-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">👁️</button>
+                                            <button class="edit-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">✏️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scene-box">
+                    <div class="highlight-item">
+                        <div class="highlight-title" contenteditable="true">场景2: 宫廷长廊</div>
+                        <div class="script-scene">
+                            <div class="highlight-item" style="display: flex; gap: 20px; align-items: flex-start;">
+                                <div style="flex: 1;">
+                                    <div class="highlight-title" contenteditable="false">分镜02-1</div>
+                                    <div style="padding-left: 30px;" contenteditable="false">
+                                        <div>画面描述：女帝（龙袍装）怀抱着一个精致的玉盘（盘中是小青蛙和荷叶），独自走在宫廷长廊中央，步履沉重，背景显得有些孤寂。</div>
+                                        <div>运镜调度：<select class="camera-movement-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option value="固定镜头">固定镜头</option>
+                                            <option value="推镜头">推镜头</option>
+                                            <option value="拉镜头">拉镜头</option>
+                                            <option value="摇镜头">摇镜头</option>
+                                            <option value="移镜头">移镜头</option>
+                                            <option value="跟镜头">跟镜头</option>
+                                            <option value="升降镜头">升降镜头</option>
+                                            <option value="变焦镜头">变焦镜头</option>
+                                            <option value="自定义">自定义</option>
+                                        </select><input type="text" class="custom-movement-input" placeholder="输入自定义运镜" style="display: none; margin-left: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;"></div>
+                                        <div>配音角色：<select class="voice-role-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option>旁白</option>
+                                            <option>女帝</option>
+                                            <option>小青蛙</option>
+                                            <option>孙悟空</option>
+                                        </select></div>
+                                        <div>台词内容：从此，这只青蛙有了新的身份。</div>
+                                    </div>
+                                    <div class="shot-buttons">
+                                        <button class="edit-shot-btn">编辑</button>
+                                        <button class="insert-shot-btn">插入分镜</button>
+                                        <button class="delete-shot-btn">删除分镜</button>
+                                    </div>
+                                </div>
+                                <div class="reference-image-section" style="width: 200px; min-width: 200px;">
+                                    <div style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">参考图</div>
+                                    <div class="reference-image-container" style="width: 100%; height: 150px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; background-color: #f5f5f5; margin-bottom: 10px; overflow: hidden; position: relative;">
+                                        <img class="reference-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=empress%20in%20red%20dragon%20robe%20holding%20jade%20plate%20with%20frog%2C%20walking%20alone%20in%20imperial%20corridor%2C%20lonely%20atmosphere%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="参考图" style="max-width: 100%; max-height: 100%; display: block;">
+                                        <span class="no-image-text" style="color: #999; font-size: 12px; display: none;">无参考图</span>
+                                        <div class="image-actions" style="position: absolute; top: 10px; right: 10px; display: none; gap: 5px;">
+                                            <button class="view-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">👁️</button>
+                                            <button class="edit-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">✏️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scene-box">
+                    <div class="highlight-item">
+                        <div class="highlight-title" contenteditable="true">场景3: 金銮殿</div>
+                        <div class="script-scene">
+                            <div class="highlight-item" style="display: flex; gap: 20px; align-items: flex-start;">
+                                <div style="flex: 1;">
+                                    <div class="highlight-title" contenteditable="false">分镜03-1</div>
+                                    <div style="padding-left: 30px;" contenteditable="false">
+                                        <div>画面描述：金銮殿内，女帝（龙袍装）庄严地坐在龙椅上，小青蛙蹲在龙椅旁的纯金荷叶底座上。满朝文武跪在殿中央，头颅低垂，不敢直视。</div>
+                                        <div>运镜调度：<select class="camera-movement-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option value="固定镜头">固定镜头</option>
+                                            <option value="推镜头">推镜头</option>
+                                            <option value="拉镜头">拉镜头</option>
+                                            <option value="摇镜头">摇镜头</option>
+                                            <option value="移镜头">移镜头</option>
+                                            <option value="跟镜头">跟镜头</option>
+                                            <option value="升降镜头">升降镜头</option>
+                                            <option value="变焦镜头">变焦镜头</option>
+                                            <option value="自定义">自定义</option>
+                                        </select><input type="text" class="custom-movement-input" placeholder="输入自定义运镜" style="display: none; margin-left: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;"></div>
+                                        <div>配音角色：<select class="voice-role-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option>旁白</option>
+                                            <option>女帝</option>
+                                            <option>小青蛙</option>
+                                            <option>孙悟空</option>
+                                        </select></div>
+                                        <div>台词内容：它被封为"护国大将军"。</div>
+                                    </div>
+                                    <div class="shot-buttons">
+                                        <button class="edit-shot-btn">编辑</button>
+                                        <button class="insert-shot-btn">插入分镜</button>
+                                        <button class="delete-shot-btn">删除分镜</button>
+                                    </div>
+                                </div>
+                                <div class="reference-image-section" style="width: 200px; min-width: 200px;">
+                                    <div style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">参考图</div>
+                                    <div class="reference-image-container" style="width: 100%; height: 150px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; background-color: #f5f5f5; margin-bottom: 10px; overflow: hidden; position: relative;">
+                                        <img class="reference-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=empress%20sitting%20on%20throne%20in%20golden%20hall%2C%20frog%20on%20golden%20lotus%20base%20beside%20throne%2C%20officials%20kneeling%20below%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="参考图" style="max-width: 100%; max-height: 100%; display: block;">
+                                        <span class="no-image-text" style="color: #999; font-size: 12px; display: none;">无参考图</span>
+                                        <div class="image-actions" style="position: absolute; top: 10px; right: 10px; display: none; gap: 5px;">
+                                            <button class="view-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">👁️</button>
+                                            <button class="edit-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">✏️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="highlight-item" style="display: flex; gap: 20px; align-items: flex-start;">
+                                <div style="flex: 1;">
+                                    <div class="highlight-title" contenteditable="false">分镜03-2</div>
+                                    <div style="padding-left: 30px;" contenteditable="false">
+                                        <div>画面描述：女帝（龙袍装）坐在龙椅上，表情冷峻。她右手拿着一柄纯金镊子，夹着一只蚊子，正要喂给纯金荷叶底座上的小青蛙。小青蛙蹲在底座上，抬头看着蚊子。</div>
+                                        <div>运镜调度：<select class="camera-movement-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option value="固定镜头">固定镜头</option>
+                                            <option value="推镜头">推镜头</option>
+                                            <option value="拉镜头">拉镜头</option>
+                                            <option value="摇镜头">摇镜头</option>
+                                            <option value="移镜头">移镜头</option>
+                                            <option value="跟镜头">跟镜头</option>
+                                            <option value="升降镜头">升降镜头</option>
+                                            <option value="变焦镜头">变焦镜头</option>
+                                            <option value="自定义">自定义</option>
+                                        </select><input type="text" class="custom-movement-input" placeholder="输入自定义运镜" style="display: none; margin-left: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;"></div>
+                                        <div>配音角色：<select class="voice-role-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                            <option>旁白</option>
+                                            <option>女帝</option>
+                                            <option>小青蛙</option>
+                                            <option>孙悟空</option>
+                                        </select></div>
+                                        <div>台词内容：金銮殿上，女帝为蛙罢早朝，满朝文武惊愕不已。</div>
+                                    </div>
+                                    <div class="shot-buttons">
+                                        <button class="edit-shot-btn">编辑</button>
+                                        <button class="insert-shot-btn">插入分镜</button>
+                                        <button class="delete-shot-btn">删除分镜</button>
+                                    </div>
+                                </div>
+                                <div class="reference-image-section" style="width: 200px; min-width: 200px;">
+                                    <div style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">参考图</div>
+                                    <div class="reference-image-container" style="width: 100%; height: 150px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; background-color: #f5f5f5; margin-bottom: 10px; overflow: hidden; position: relative;">
+                                        <img class="reference-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=empress%20sitting%20on%20throne%20holding%20golden%20tweezers%20with%20mosquito%2C%20feeding%20frog%20on%20golden%20lotus%20base%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="参考图" style="max-width: 100%; max-height: 100%; display: block;">
+                                        <span class="no-image-text" style="color: #999; font-size: 12px; display: none;">无参考图</span>
+                                        <div class="image-actions" style="position: absolute; top: 10px; right: 10px; display: none; gap: 5px;">
+                                            <button class="view-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">👁️</button>
+                                            <button class="edit-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">✏️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <button class="generate-btn">
+                <span>生成分镜</span>
+                <span>♦28</span>
+            </button>
+        </footer>
+        
+
+    </div>
+    
+    <!-- 模态窗口 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">编辑主体</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="image-section">
+                    <div class="image-preview">
+                        <img id="previewImage" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20in%20red%20dragon%20robe%2C%20regal%2C%20elegant%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="预览图">
+                    </div>
+                    <div class="thumbnail-container">
+                        <button class="thumbnail-arrow left" id="thumbnailLeft">&lt;</button>
+                        <div class="thumbnail-grid" id="thumbnailGrid">
+                            <img class="thumbnail selected" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20in%20red%20dragon%20robe%2C%20regal%2C%20elegant%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="缩略图1">
+                            <img class="thumbnail" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20in%20green%20gauze%20dress%2C%20free%20spirited%2C%20natural%20background%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="缩略图2">
+                            <img class="thumbnail" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20green%20frog%20on%20lotus%20leaf%2C%20peaceful%2C%20pond%20background%2C%20digital%20painting&image_size=square_hd" alt="缩略图3">
+                            <img class="thumbnail" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20maid%20in%20purple%20dress%2C%20loyal%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="缩略图4">
+                            <img class="thumbnail" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Chinese%20imperial%20garden%20pond%2C%20lotus%20leaves%2C%20willow%20trees%2C%20peaceful%2C%20traditional%20Chinese%20style%2C%20digital%20painting&image_size=square_hd" alt="缩略图5">
+                        </div>
+                        <button class="thumbnail-arrow right" id="thumbnailRight">&gt;</button>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>名称</label>
+                        <input type="text" id="subjectName" value="女帝-龙袍装">
+                    </div>
+                    <div class="form-group" style="position: relative;">
+                        <label>音色</label>
+                        <div class="voice-selector">
+                            <div class="voice-preview" style="display: flex; align-items: center; gap: 6px; padding: 6px; background: #f5f5f5; border-radius: 2px; cursor: pointer;">
+                                <button class="voice-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                <div class="voice-info" style="flex: 1;">
+                                    <div class="name" style="font-weight: bold; font-size: 12px;">做好御姐</div>
+                                    <div class="desc" style="font-size: 10px; color: #666;">女性/青年/普通话</div>
+                                </div>
+                                <div class="voice-switch" style="font-size: 14px;">⇄</div>
+                            </div>
+                            <div class="voice-list" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #ddd; border-radius: 4px; max-height: 300px; overflow-y: auto; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                <div class="voice-item" data-name="做好御姐" data-desc="女性/青年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                    <div class="voice-item-info" style="flex: 1;">
+                                        <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">做好御姐</div>
+                                        <div class="voice-item-desc" style="font-size: 11px; color: #666;">女性/青年/普通话</div>
+                                    </div>
+                                    <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                </div>
+                                <div class="voice-item" data-name="温柔女声" data-desc="女性/青年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                    <div class="voice-item-info" style="flex: 1;">
+                                        <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">温柔女声</div>
+                                        <div class="voice-item-desc" style="font-size: 11px; color: #666;">女性/青年/普通话</div>
+                                    </div>
+                                    <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                </div>
+                                <div class="voice-item" data-name="活力少女" data-desc="女性/少年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                    <div class="voice-item-info" style="flex: 1;">
+                                        <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">活力少女</div>
+                                        <div class="voice-item-desc" style="font-size: 11px; color: #666;">女性/少年/普通话</div>
+                                    </div>
+                                    <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                </div>
+                                <div class="voice-item" data-name="沉稳男声" data-desc="男性/中年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                    <div class="voice-item-info" style="flex: 1;">
+                                        <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">沉稳男声</div>
+                                        <div class="voice-item-desc" style="font-size: 11px; color: #666;">男性/中年/普通话</div>
+                                    </div>
+                                    <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                </div>
+                                <div class="voice-item" data-name="阳光少年" data-desc="男性/少年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #f0f0f0;">
+                                    <div class="voice-item-info" style="flex: 1;">
+                                        <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">阳光少年</div>
+                                        <div class="voice-item-desc" style="font-size: 11px; color: #666;">男性/少年/普通话</div>
+                                    </div>
+                                    <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                </div>
+                                <div class="voice-item" data-name="知性女声" data-desc="女性/中年/普通话" style="display: flex; align-items: center; padding: 10px; cursor: pointer; transition: background 0.2s;">
+                                    <div class="voice-item-info" style="flex: 1;">
+                                        <div class="voice-item-name" style="font-weight: bold; font-size: 13px;">知性女声</div>
+                                        <div class="voice-item-desc" style="font-size: 11px; color: #666;">女性/中年/普通话</div>
+                                    </div>
+                                    <button class="voice-item-play-btn" style="background: #333; color: white; border: none; border-radius: 2px; width: 26px; height: 26px; cursor: pointer; font-size: 12px;">▶</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>形象</label>
+                        <div class="image-options">
+                            <div class="image-option" data-type="upload">本地上传</div>
+                            <div class="image-option" data-type="ai">AI生成</div>
+                            <div class="image-option" data-type="library">素材库添加</div>
+                        </div>
+                        <div class="upload-box" id="uploadBox">
+                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                            <button class="upload-btn" onclick="document.getElementById('imageUpload').click()">上传图片</button>
+                        </div>
+                        <div class="prompt-box" id="promptBox" style="display: none;">
+                            <textarea id="imagePrompt" placeholder="输入AI生成提示词">3D卡通，全景，正面拍摄，护士，女性，青年，亚洲人，马尾辫，棕色头发，微笑的表情，黑色瞳孔，穿着粉色护士服，带有绿色和蓝色心形图案，粉色护士帽，白色鞋子，姿态：站立。</textarea>
+                            <div class="prompt-box-buttons">
+                                <div class="add-reference-dropdown-container" style="position: relative;">
+                                    <button class="add-reference-btn">添加参考图</button>
+                                    <div class="add-reference-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ddd; border-radius: 4px; margin-top: 5px; z-index: 100; min-width: 150px;">
+                                        <div class="add-reference-option" data-type="related" style="padding: 10px; cursor: pointer; border-bottom: 1px solid #eee;">相关素材</div>
+                                        <div class="add-reference-option" data-type="local" style="padding: 10px; cursor: pointer;">本地上传</div>
+                                    </div>
+                                </div>
+                                <input type="file" id="promptReferenceUpload" accept="image/*" style="display: none;">
+                                <button class="generate-btn-small">生成</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn cancel">取消</button>
+                <button class="btn apply">应用</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 相关素材选择模态窗口 -->
+    <div id="relatedMaterialModal" class="modal" style="display: none;">
+        <div class="modal-content" style="width: 800px; max-width: 90%;">
+            <div class="modal-header">
+                <h2>选择相关素材</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" style="display: block;">
+                <div class="filter-tabs" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                    <div class="filter-tab active" style="padding: 8px 16px; height: auto; background-color: #f0f0f0; color: #333; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;" data-filter="ai">AI生成</div>
+                    <div class="filter-tab" style="padding: 8px 16px; height: auto; background-color: white; color: #333; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;" data-filter="local">本地上传</div>
+                </div>
+                <div class="filter-tabs" style="display: flex; align-items: center; gap: 8px; margin-bottom: 24px;">
+                    <div class="filter-tab active" style="padding: 6px 12px; height: auto; background-color: #e8e8e8; color: #333; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;" data-filter="character">角色素材</div>
+                    <div class="filter-tab" style="padding: 6px 12px; height: auto; background-color: white; color: #333; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;" data-filter="storyboard">分镜素材</div>
+                </div>
+                <div class="material-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20imperial%20garden%2C%20lotus%20pond%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">御花园</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20palace%20hall%2C%20golden%20throne%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材2" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">金銮殿</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20corridor%2C%20red%20pillars%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材3" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">宫廷长廊</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20bedroom%2C%20silk%20curtains%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材4" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">寝宫</div>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: #666;">已选择: <span id="selectedCount">0</span> 个素材</div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn cancel" id="cancelMaterialBtn">取消</button>
+                <button class="btn apply" id="confirmMaterialBtn">确认选择</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 素材库模态窗口 -->
+    <div id="materialModal" class="modal" style="display: none;">
+        <div class="modal-content" style="width: 800px; max-width: 90%;">
+            <div class="modal-header">
+                <h2>素材库</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" style="display: block;">
+                <div class="filter-tabs" style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                    <div class="filter-tab active" style="padding: 8px 16px; height: auto; background-color: #f0f0f0; color: #333; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;" data-filter="ai">AI生成</div>
+                    <div class="filter-tab" style="padding: 8px 16px; height: auto; background-color: white; color: #333; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;" data-filter="local">本地上传</div>
+                </div>
+                <div class="filter-tabs" style="display: flex; align-items: center; gap: 8px; margin-bottom: 24px;">
+                    <div class="filter-tab active" style="padding: 6px 12px; height: auto; background-color: #e8e8e8; color: #333; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;" data-filter="character">角色素材</div>
+                    <div class="filter-tab" style="padding: 6px 12px; height: auto; background-color: white; color: #333; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;" data-filter="storyboard">分镜素材</div>
+                </div>
+                <div class="material-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px;">
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;" data-category="character">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20in%20red%20dragon%20robe%2C%20regal%2C%20elegant%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">皇后</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;" data-category="character">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20empress%20in%20green%20gauze%20dress%2C%20free%20spirited%2C%20natural%20background%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材2" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">贵妃</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;" data-category="animal">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20green%20frog%20on%20lotus%20leaf%2C%20peaceful%2C%20pond%20background%2C%20digital%20painting&amp;image_size=square_hd" alt="素材3" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">青蛙</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;" data-category="character">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20maid%20in%20purple%20dress%2C%20loyal%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材4" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">侍女</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;" data-category="scene">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20imperial%20garden%2C%20lotus%20pond%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材5" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">御花园</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;" data-category="scene">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20palace%20hall%2C%20golden%20throne%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材6" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">金銮殿</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;" data-category="animal">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20white%20rabbit%20in%20grass%2C%20fluffy%2C%20adorable%2C%20digital%20painting&amp;image_size=square_hd" alt="素材7" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">兔子</div>
+                    </div>
+                    <div class="material-item" style="border: 2px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; transition: all 0.3s;" data-category="character">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Chinese%20scholar%20in%20blue%20robe%2C%20wise%2C%20elegant%2C%20traditional%20Chinese%20style%2C%20digital%20painting&amp;image_size=square_hd" alt="素材8" style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px;">书生</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn cancel" id="cancelMaterialLibraryBtn">取消</button>
+                <button class="btn primary" id="confirmMaterialLibraryBtn">确定</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 获取模态窗口
+        var modal = document.getElementById("editModal");
+        
+        // 获取所有修改按钮
+        var editButtons = document.getElementsByClassName("character-edit");
+        
+        // 获取关闭按钮
+        var closeBtn = document.getElementsByClassName("close")[0];
+        
+        // 获取取消按钮
+        var cancelBtn = document.getElementsByClassName("cancel")[0];
+        
+        // 获取应用按钮
+        var applyBtn = document.getElementsByClassName("apply")[0];
+        
+        // 获取素材库模态窗口和关闭按钮
+        var materialModal = document.getElementById("materialModal");
+        var cancelMaterialLibraryBtn = document.getElementById("cancelMaterialLibraryBtn");
+        var confirmMaterialLibraryBtn = document.getElementById("confirmMaterialLibraryBtn");
+        
+        // 获取缩略图
+        var thumbnails = document.getElementsByClassName("thumbnail");
+        
+        // 获取类别选项
+        var categoryOptions = document.getElementsByClassName("radio-option");
+        
+        // 获取形象选项
+        var imageOptions = document.getElementsByClassName("image-option");
+        
+        // 获取角色名称输入框
+        var subjectNameInput = document.getElementById("subjectName");
+        
+        // 为每个修改按钮添加点击事件
+        for (var i = 0; i < editButtons.length; i++) {
+            editButtons[i].onclick = function() {
+                var characterCard = this.closest('.character-card');
+                var characterName = characterCard.querySelector('.character-name').textContent;
+                subjectNameInput.value = characterName;
+                modal.style.display = "block";
+            }
+        }
+        
+        // 为关闭按钮添加点击事件
+        var closeButtons = document.getElementsByClassName("close");
+        for (var i = 0; i < closeButtons.length; i++) {
+            closeButtons[i].onclick = function() {
+                modal.style.display = "none";
+                if (materialModal) {
+                    materialModal.style.display = "none";
+                }
+                var relatedMaterialModal = document.getElementById("relatedMaterialModal");
+                if (relatedMaterialModal) {
+                    relatedMaterialModal.style.display = "none";
+                }
+            }
+        }
+        
+        // 为取消按钮添加点击事件
+        cancelBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+        
+        // 为应用按钮添加点击事件
+        applyBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+        
+        // 为素材库取消按钮添加点击事件
+        if (cancelMaterialLibraryBtn) {
+            cancelMaterialLibraryBtn.onclick = function() {
+                materialModal.style.display = "none";
+            }
+        }
+        
+        // 为素材库确定按钮添加点击事件
+        if (confirmMaterialLibraryBtn) {
+            confirmMaterialLibraryBtn.onclick = function() {
+                materialModal.style.display = "none";
+            }
+        }
+        
+        // 点击模态窗口外部关闭窗口
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+            if (materialModal && event.target == materialModal) {
+                materialModal.style.display = "none";
+            }
+        }
+        
+        // 为缩略图添加点击事件
+        for (var i = 0; i < thumbnails.length; i++) {
+            thumbnails[i].onclick = function() {
+                // 移除所有缩略图的选中状态
+                for (var j = 0; j < thumbnails.length; j++) {
+                    thumbnails[j].classList.remove("selected");
+                }
+                // 添加当前缩略图的选中状态
+                this.classList.add("selected");
+                // 更新预览图
+                document.getElementById("previewImage").src = this.src;
+            }
+        }
+        
+        // 缩略图轮播功能
+        var thumbnailGrid = document.getElementById('thumbnailGrid');
+        var leftArrow = document.getElementById('thumbnailLeft');
+        var rightArrow = document.getElementById('thumbnailRight');
+        var currentIndex = 0;
+        var thumbnailsPerView = 4;
+        var totalThumbnails = thumbnails.length;
+        
+        function updateThumbnailPosition() {
+            var thumbnailWidth = 80 + 10;
+            var offset = currentIndex * thumbnailWidth;
+            thumbnailGrid.style.transform = 'translateX(-' + offset + 'px)';
+            thumbnailGrid.style.transition = 'transform 0.3s ease';
+            
+            // 更新箭头状态
+            leftArrow.disabled = currentIndex === 0;
+            rightArrow.disabled = currentIndex >= totalThumbnails - thumbnailsPerView;
+        }
+        
+        leftArrow.onclick = function() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateThumbnailPosition();
+            }
+        };
+        
+        rightArrow.onclick = function() {
+            if (currentIndex < totalThumbnails - thumbnailsPerView) {
+                currentIndex++;
+                updateThumbnailPosition();
+            }
+        };
+        
+        // 初始化缩略图位置
+        updateThumbnailPosition();
+        
+        // 主体列表缩略图轮播功能
+        var thumbnailGrid1 = document.getElementById('thumbnailGrid1');
+        var leftArrow1 = document.getElementById('thumbnailLeft1');
+        var rightArrow1 = document.getElementById('thumbnailRight1');
+        var currentIndex1 = 0;
+        var thumbnailsPerView1 = 4;
+        var thumbnails1 = thumbnailGrid1.querySelectorAll('.thumbnail');
+        var totalThumbnails1 = thumbnails1.length;
+        
+        function updateThumbnailPosition1() {
+            var thumbnailWidth = 80 + 10;
+            var offset = currentIndex1 * thumbnailWidth;
+            thumbnailGrid1.style.transform = 'translateX(-' + offset + 'px)';
+            thumbnailGrid1.style.transition = 'transform 0.3s ease';
+            
+            leftArrow1.disabled = currentIndex1 === 0;
+            rightArrow1.disabled = currentIndex1 >= totalThumbnails1 - thumbnailsPerView1;
+        }
+        
+        leftArrow1.onclick = function() {
+            if (currentIndex1 > 0) {
+                currentIndex1--;
+                updateThumbnailPosition1();
+            }
+        };
+        
+        rightArrow1.onclick = function() {
+            if (currentIndex1 < totalThumbnails1 - thumbnailsPerView1) {
+                currentIndex1++;
+                updateThumbnailPosition1();
+            }
+        };
+        
+        updateThumbnailPosition1();
+        
+        // 主体列表缩略图点击事件
+        for (var i = 0; i < thumbnails1.length; i++) {
+            thumbnails1[i].onclick = function() {
+                for (var j = 0; j < thumbnails1.length; j++) {
+                    thumbnails1[j].classList.remove("selected");
+                }
+                this.classList.add("selected");
+                document.getElementById("previewImage1").src = this.src;
+            }
+        }
+        
+        // 为类别选项添加点击事件
+        for (var i = 0; i < categoryOptions.length; i++) {
+            categoryOptions[i].onclick = function() {
+                // 移除所有选项的选中状态
+                for (var j = 0; j < categoryOptions.length; j++) {
+                    categoryOptions[j].classList.remove("selected");
+                }
+                // 添加当前选项的选中状态
+                this.classList.add("selected");
+            }
+        }
+        
+        // 为形象选项添加点击事件
+        for (var i = 0; i < imageOptions.length; i++) {
+            imageOptions[i].onclick = function() {
+                var parentOptions = this.closest('.image-options');
+                var siblings = parentOptions.querySelectorAll('.image-option');
+                
+                for (var j = 0; j < siblings.length; j++) {
+                    siblings[j].classList.remove('selected');
+                    siblings[j].style.backgroundColor = '#f5f5f5';
+                    siblings[j].style.color = '#333';
+                }
+                
+                this.classList.add('selected');
+                this.style.backgroundColor = '#00bcd4';
+                this.style.color = 'white';
+                
+                var type = this.getAttribute('data-type');
+                var formGroup = this.closest('.form-group');
+                
+                if (formGroup) {
+                    var uploadBox = formGroup.querySelector('.upload-box');
+                    var promptBox = formGroup.querySelector('.prompt-box');
+                    
+                    if (uploadBox && promptBox) {
+                        if (type === 'upload') {
+                            uploadBox.style.display = 'block';
+                            promptBox.style.display = 'none';
+                        } else if (type === 'ai') {
+                            uploadBox.style.display = 'none';
+                            promptBox.style.display = 'block';
+                        } else if (type === 'library') {
+                            uploadBox.style.display = 'none';
+                            promptBox.style.display = 'none';
+                            var materialModal = document.getElementById('materialModal');
+                            if (materialModal) {
+                                materialModal.style.display = 'block';
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        // 人物列表功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取人物列表容器
+            var characterList = document.querySelector('.character-list');
+            
+            if (characterList) {
+                // 获取所有删除按钮
+                var deleteButtons = document.querySelectorAll('.delete-btn');
+                
+                // 获取增加按钮
+                var addButton = document.querySelector('.add-btn');
+                
+                // 为删除按钮添加点击事件
+                for (var i = 0; i < deleteButtons.length; i++) {
+                    deleteButtons[i].onclick = function() {
+                        // 获取当前人物项
+                        var characterItem = this.closest('.character-item');
+                        // 删除人物项
+                        characterItem.remove();
+                    }
+                }
+                
+                // 为增加按钮添加点击事件
+                if (addButton) {
+                    addButton.onclick = function() {
+                // 创建新的人物项
+                var newCharacterItem = document.createElement('div');
+                newCharacterItem.className = 'character-item';
+                newCharacterItem.innerHTML = `
+                    <input type="text" class="character-name-input" placeholder="人物名称">
+                    <input type="text" class="character-desc-input" placeholder="人物描述">
+                    <button class="delete-btn">删除</button>
+                `;
+                
+                // 将新人物项插入到增加按钮容器之前
+                addButton.closest('.add-character-container').before(newCharacterItem);
+                
+                // 为新的删除按钮添加点击事件
+                var newDeleteButton = newCharacterItem.querySelector('.delete-btn');
+                newDeleteButton.onclick = function() {
+                    var characterItem = this.closest('.character-item');
+                    characterItem.remove();
+                };
+                    };
+                }
+            }
+        });
+        
+        // 生成分镜按钮功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取生成分镜按钮
+            var generateStoryboardBtn = document.querySelector('.generate-storyboard-btn');
+            
+            // 为按钮添加点击事件
+            if (generateStoryboardBtn) {
+                generateStoryboardBtn.onclick = function() {
+                    // 这里可以添加生成分镜的逻辑
+                    // 例如：根据人物列表生成对应的分镜
+                    alert('生成分镜功能已触发！');
+                    
+                    // 示例：获取所有人物信息
+                    var characterItems = document.querySelectorAll('.character-item');
+                    var characters = [];
+                    
+                    characterItems.forEach(function(item) {
+                        var name = item.querySelector('.character-name-input').value;
+                        var desc = item.querySelector('.character-desc-input').value;
+                        if (name) {
+                            characters.push({ name: name, description: desc });
+                        }
+                    });
+                    
+                    console.log('人物列表:', characters);
+                    console.log('开始生成分镜...');
+                };
+            }
+        });
+        
+        // 分镜剧本功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有删除分镜按钮
+            var deleteShotButtons = document.querySelectorAll('.delete-shot-btn');
+            
+            // 获取所有编辑分镜按钮
+            var editShotButtons = document.querySelectorAll('.edit-shot-btn');
+            
+            // 获取所有插入新分镜按钮
+            var addShotButtons = document.querySelectorAll('.add-shot-btn');
+            
+            // 为删除分镜按钮添加点击事件
+            for (var i = 0; i < deleteShotButtons.length; i++) {
+                deleteShotButtons[i].onclick = function() {
+                    // 获取当前分镜项
+                    var shotItem = this.closest('.highlight-item');
+                    // 删除分镜项
+                    shotItem.remove();
+                }
+            }
+            
+            // 为编辑分镜按钮添加点击事件
+            for (var i = 0; i < editShotButtons.length; i++) {
+                editShotButtons[i].onclick = function() {
+                    // 获取当前分镜项
+                    var shotItem = this.closest('.highlight-item');
+                    // 获取分镜标题和内容
+                    var highlightTitle = shotItem.querySelector('.highlight-title');
+                    var contentDiv = shotItem.querySelector('div[style*="padding-left: 30px"]');
+                    var shotButtons = shotItem.querySelector('.shot-buttons');
+                    
+                    // 切换可编辑状态
+                    var isEditable = highlightTitle.getAttribute('contenteditable') === 'true';
+                    
+                    if (isEditable) {
+                        // 设置为不可编辑
+                        highlightTitle.setAttribute('contenteditable', 'false');
+                        contentDiv.setAttribute('contenteditable', 'false');
+                        this.textContent = '编辑';
+                        this.style.backgroundColor = '#ffa502';
+                        shotButtons.classList.remove('editing');
+                    } else {
+                        // 设置为可编辑
+                        highlightTitle.setAttribute('contenteditable', 'true');
+                        contentDiv.setAttribute('contenteditable', 'true');
+                        this.textContent = '完成';
+                        this.style.backgroundColor = '#2ed573';
+                        shotButtons.classList.add('editing');
+                    }
+                }
+            }
+            
+            // 为插入新分镜按钮添加点击事件
+            for (var i = 0; i < addShotButtons.length; i++) {
+                addShotButtons[i].onclick = function() {
+                    // 获取当前场景容器
+                    var scriptScene = this.closest('.script-scene');
+                    
+                    // 获取当前场景中分镜的数量
+                    var shotCount = scriptScene.querySelectorAll('.highlight-item').length;
+                    
+                    // 获取场景标题
+                    var sceneTitle = scriptScene.closest('.scene-box').querySelector('.highlight-title').textContent;
+                    
+                    // 提取场景编号
+                    var sceneNumber = sceneTitle.match(/场景(\d+)/);
+                    var sceneNum = sceneNumber ? sceneNumber[1] : '01';
+                    
+                    // 创建新的分镜项
+                    var newShotItem = document.createElement('div');
+                    newShotItem.className = 'highlight-item';
+                    newShotItem.style.display = 'flex';
+                    newShotItem.style.gap = '20px';
+                    newShotItem.style.alignItems = 'flex-start';
+                    newShotItem.innerHTML = `
+                        <div style="flex: 1;">
+                            <div class="highlight-title" contenteditable="false">分镜${sceneNum}-${shotCount + 1}</div>
+                            <div style="padding-left: 30px;" contenteditable="false">
+                                <div>画面描述：</div>
+                                <div>运镜调度：<select class="camera-movement-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                    <option value="固定镜头">固定镜头</option>
+                                    <option value="推镜头">推镜头</option>
+                                    <option value="拉镜头">拉镜头</option>
+                                    <option value="摇镜头">摇镜头</option>
+                                    <option value="移镜头">移镜头</option>
+                                    <option value="跟镜头">跟镜头</option>
+                                    <option value="升降镜头">升降镜头</option>
+                                    <option value="变焦镜头">变焦镜头</option>
+                                    <option value="自定义">自定义</option>
+                                </select><input type="text" class="custom-movement-input" placeholder="输入自定义运镜" style="display: none; margin-left: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;"></div>
+                                <div>配音角色：<select class="voice-role-select" style="background-color: white; color: black; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px;">
+                                    <option>旁白</option>
+                                    <option>女帝</option>
+                                    <option>小青蛙</option>
+                                    <option>孙悟空</option>
+                                </select></div>
+                                <div>台词内容：</div>
+                            </div>
+                            <div class="shot-buttons">
+                                <button class="edit-shot-btn">编辑</button>
+                                <button class="delete-shot-btn">删除分镜</button>
+                            </div>
+                        </div>
+                        <div class="reference-image-section" style="width: 200px; min-width: 200px;">
+                            <div style="font-size: 14px; font-weight: bold; margin-bottom: 10px;">参考图</div>
+                            <div class="reference-image-container" style="width: 100%; height: 150px; border: 1px solid #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; background-color: #f5f5f5; margin-bottom: 10px; overflow: hidden; position: relative;">
+                                <img class="reference-image" src="" alt="参考图" style="max-width: 100%; max-height: 100%; display: none;">
+                                <span class="no-image-text" style="color: #999; font-size: 12px;">无参考图</span>
+                                <div class="image-actions" style="position: absolute; top: 10px; right: 10px; display: none; gap: 5px;">
+                                    <button class="view-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">👁️</button>
+                                    <button class="edit-image-btn" style="background-color: rgba(255, 255, 255, 0.9); border: none; border-radius: 4px; padding: 5px; cursor: pointer; font-size: 12px;">✏️</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // 将新分镜项插入到插入按钮之前
+                    this.closest('.add-shot-container').before(newShotItem);
+                    
+                    // 为新的删除分镜按钮添加点击事件
+                    var newDeleteButton = newShotItem.querySelector('.delete-shot-btn');
+                    newDeleteButton.onclick = function() {
+                        var shotItem = this.closest('.highlight-item');
+                        shotItem.remove();
+                    };
+                    
+                    // 为新的编辑分镜按钮添加点击事件
+                    var newEditButton = newShotItem.querySelector('.edit-shot-btn');
+                    newEditButton.onclick = function() {
+                        var shotItem = this.closest('.highlight-item');
+                        var highlightTitle = shotItem.querySelector('.highlight-title');
+                        var contentDiv = shotItem.querySelector('div[style*="padding-left: 30px"]');
+                        var shotButtons = shotItem.querySelector('.shot-buttons');
+                        
+                        var isEditable = highlightTitle.getAttribute('contenteditable') === 'true';
+                        
+                        if (isEditable) {
+                            highlightTitle.setAttribute('contenteditable', 'false');
+                            contentDiv.setAttribute('contenteditable', 'false');
+                            this.textContent = '编辑';
+                            this.style.backgroundColor = '#ffa502';
+                            shotButtons.classList.remove('editing');
+                        } else {
+                            highlightTitle.setAttribute('contenteditable', 'true');
+                            contentDiv.setAttribute('contenteditable', 'true');
+                            this.textContent = '完成';
+                            this.style.backgroundColor = '#2ed573';
+                            shotButtons.classList.add('editing');
+                        }
+                    };
+                    
+                    // 为新的运镜调度下拉菜单添加交互
+                    var newCameraMovementSelect = newShotItem.querySelector('.camera-movement-select');
+                    var newCustomInput = newCameraMovementSelect.nextElementSibling;
+                    newCameraMovementSelect.onchange = function() {
+                        if (this.value === '自定义') {
+                            newCustomInput.style.display = 'inline-block';
+                            newCustomInput.focus();
+                        } else {
+                            newCustomInput.style.display = 'none';
+                        }
+                    };
+                };
+            }
+        });
+        
+        // 剧本表现形式快捷选择功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有格式按钮
+            var formatButtons = document.querySelectorAll('.format-btn');
+            
+            // 为每个按钮添加点击事件
+            for (var i = 0; i < formatButtons.length; i++) {
+                formatButtons[i].onclick = function() {
+                    // 移除所有按钮的选中状态
+                    for (var j = 0; j < formatButtons.length; j++) {
+                        formatButtons[j].classList.remove('selected');
+                    }
+                    // 添加当前按钮的选中状态
+                    this.classList.add('selected');
+                    
+                    // 获取选中的格式
+                    var selectedFormat = this.getAttribute('data-format');
+                    console.log('选中的表现形式：', selectedFormat);
+                    
+                    // 这里可以添加更多的逻辑，比如根据选中的格式更新其他内容
+                    // 例如：更新分镜剧本的内容结构等
+                }
+            }
+        });
+        
+        // 上传参考图功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有上传按钮
+            var uploadButtons = document.querySelectorAll('.upload-btn');
+            
+            // 为每个上传按钮添加点击事件
+            for (var i = 0; i < uploadButtons.length; i++) {
+                uploadButtons[i].onclick = function() {
+                    // 获取对应的文件输入框
+                    var uploadInput = this.closest('.upload-section').querySelector('.upload-input');
+                    // 触发文件选择
+                    uploadInput.click();
+                }
+            }
+            
+            // 获取所有文件输入框
+            var uploadInputs = document.querySelectorAll('.upload-input');
+            
+            // 为每个文件输入框添加change事件
+            for (var i = 0; i < uploadInputs.length; i++) {
+                uploadInputs[i].onchange = function() {
+                    // 获取对应的上传按钮和删除按钮
+                    var uploadSection = this.closest('.upload-section');
+                    var uploadBtn = uploadSection.querySelector('.upload-btn');
+                    
+                    // 检查是否选择了文件
+                    if (this.files && this.files.length > 0) {
+                        // 隐藏上传按钮
+                        uploadBtn.style.display = 'none';
+                        
+                        // 检查是否是分镜参考图
+                        var referenceImageSection = this.closest('.reference-image-section');
+                        if (referenceImageSection) {
+                            var referenceImage = referenceImageSection.querySelector('.reference-image');
+                            var noImageText = referenceImageSection.querySelector('.no-image-text');
+                            
+                            // 创建图片URL并显示
+                            var reader = new FileReader();
+                            reader.onload = function(e) {
+                                referenceImage.src = e.target.result;
+                                referenceImage.style.display = 'block';
+                                noImageText.style.display = 'none';
+                            }
+                            reader.readAsDataURL(this.files[0]);
+                        }
+                    } else {
+                        // 显示上传按钮
+                        uploadBtn.style.display = 'inline-block';
+                        
+                        // 检查是否是分镜参考图
+                        var referenceImageSection = this.closest('.reference-image-section');
+                        if (referenceImageSection) {
+                            var referenceImage = referenceImageSection.querySelector('.reference-image');
+                            var noImageText = referenceImageSection.querySelector('.no-image-text');
+                            
+                            // 隐藏图片，显示"无参考图"文本
+                            referenceImage.src = '';
+                            referenceImage.style.display = 'none';
+                            noImageText.style.display = 'block';
+                        }
+                    }
+                }
+            }
+            
+            // 图片悬浮显示操作图标
+            var imageContainers = document.querySelectorAll('.reference-image-container');
+            for (var i = 0; i < imageContainers.length; i++) {
+                imageContainers[i].onmouseenter = function() {
+                    var imageActions = this.querySelector('.image-actions');
+                    if (imageActions) {
+                        imageActions.style.display = 'flex';
+                    }
+                };
+                
+                imageContainers[i].onmouseleave = function() {
+                    var imageActions = this.querySelector('.image-actions');
+                    if (imageActions) {
+                        imageActions.style.display = 'none';
+                    }
+                };
+            }
+            
+            // 查看图片功能
+            var viewImageButtons = document.querySelectorAll('.view-image-btn');
+            for (var i = 0; i < viewImageButtons.length; i++) {
+                viewImageButtons[i].onclick = function() {
+                    var referenceImage = this.closest('.reference-image-container').querySelector('.reference-image');
+                    if (referenceImage && referenceImage.src) {
+                        // 创建放大查看的模态窗口
+                        var viewModal = document.createElement('div');
+                        viewModal.style.position = 'fixed';
+                        viewModal.style.zIndex = '2000';
+                        viewModal.style.left = '0';
+                        viewModal.style.top = '0';
+                        viewModal.style.width = '100%';
+                        viewModal.style.height = '100%';
+                        viewModal.style.backgroundColor = 'rgba(0,0,0,0.9)';
+                        viewModal.style.display = 'flex';
+                        viewModal.style.alignItems = 'center';
+                        viewModal.style.justifyContent = 'center';
+                        
+                        var viewContent = document.createElement('div');
+                        viewContent.style.position = 'relative';
+                        viewContent.style.maxWidth = '90%';
+                        viewContent.style.maxHeight = '90%';
+                        
+                        var viewImage = document.createElement('img');
+                        viewImage.src = referenceImage.src;
+                        viewImage.style.maxWidth = '100%';
+                        viewImage.style.maxHeight = '100%';
+                        
+                        var closeBtn = document.createElement('span');
+                        closeBtn.innerHTML = '&times;';
+                        closeBtn.style.position = 'absolute';
+                        closeBtn.style.top = '-30px';
+                        closeBtn.style.right = '-30px';
+                        closeBtn.style.color = 'white';
+                        closeBtn.style.fontSize = '40px';
+                        closeBtn.style.cursor = 'pointer';
+                        
+                        closeBtn.onclick = function() {
+                            viewModal.remove();
+                        };
+                        
+                        viewContent.appendChild(viewImage);
+                        viewContent.appendChild(closeBtn);
+                        viewModal.appendChild(viewContent);
+                        document.body.appendChild(viewModal);
+                        
+                        // 点击模态窗口外部关闭
+                        viewModal.onclick = function(event) {
+                            if (event.target === viewModal) {
+                                viewModal.remove();
+                            }
+                        };
+                    }
+                };
+            }
+            
+            // 编辑图片功能
+            var editImageButtons = document.querySelectorAll('.edit-image-btn');
+            for (var i = 0; i < editImageButtons.length; i++) {
+                editImageButtons[i].onclick = function() {
+                    var referenceImage = this.closest('.reference-image-container').querySelector('.reference-image');
+                    var modal = document.getElementById('editModal');
+                    var previewImage = document.getElementById('previewImage');
+                    var subjectNameInput = document.getElementById('subjectName');
+                    var modalTitle = document.querySelector('.modal-title');
+                    
+                    // 更新模态窗口标题
+                    modalTitle.textContent = '编辑参考图';
+                    
+                    // 更新预览图
+                    if (referenceImage && referenceImage.src) {
+                        previewImage.src = referenceImage.src;
+                    }
+                    
+                    // 更新名称输入框
+                    var shotItem = this.closest('.highlight-item');
+                    var shotTitle = shotItem.querySelector('.highlight-title').textContent;
+                    subjectNameInput.value = shotTitle;
+                    
+                    // 显示模态窗口
+                    modal.style.display = 'block';
+                    
+                    // 保存当前编辑的参考图元素
+                    modal.currentReferenceImage = referenceImage;
+                };
+            }
+            
+            // 运镜调度下拉菜单交互
+            var cameraMovementSelects = document.querySelectorAll('.camera-movement-select');
+            for (var i = 0; i < cameraMovementSelects.length; i++) {
+                cameraMovementSelects[i].onchange = function() {
+                    var customInput = this.nextElementSibling;
+                    if (this.value === '自定义') {
+                        customInput.style.display = 'inline-block';
+                        customInput.focus();
+                    } else {
+                        customInput.style.display = 'none';
+                    }
+                };
+                
+                // 初始化时检查当前值
+                var customInput = cameraMovementSelects[i].nextElementSibling;
+                if (cameraMovementSelects[i].value === '自定义') {
+                    customInput.style.display = 'inline-block';
+                } else {
+                    customInput.style.display = 'none';
+                }
+            }
+        });
+        
+        // 视觉风格描述编辑功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const editableContent = document.querySelector('.editable-content');
+            const saveBtn = document.querySelector('.save-btn');
+            
+            if (editableContent && saveBtn) {
+                // 点击编辑区域时显示保存按钮
+                editableContent.addEventListener('click', function() {
+                    saveBtn.style.display = 'inline-block';
+                });
+                
+                // 点击保存按钮时隐藏按钮
+                saveBtn.addEventListener('click', function() {
+                    saveBtn.style.display = 'none';
+                });
+                
+                // 点击其他地方时隐藏保存按钮
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.style-item')) {
+                        saveBtn.style.display = 'none';
+                    }
+                });
+            }
+            
+
+            
+            // 主体列表 - 删除角色功能已移除
+        });
+        
+        // 素材库筛选功能
+        document.addEventListener('DOMContentLoaded', function() {
+            var filterTabs = document.querySelectorAll('.filter-tab');
+            var materialItems = document.querySelectorAll('#materialModal .material-item');
+            
+            filterTabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    var filter = this.getAttribute('data-filter');
+                    
+                    filterTabs.forEach(function(t) {
+                        t.classList.remove('active');
+                        t.style.backgroundColor = '#f5f5f5';
+                        t.style.color = '#333';
+                    });
+                    
+                    this.classList.add('active');
+                    this.style.backgroundColor = '#00bcd4';
+                    this.style.color = 'white';
+                    
+                    materialItems.forEach(function(item) {
+                        var category = item.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+        
+        // 添加参考图下拉菜单功能
+        document.addEventListener('DOMContentLoaded', function() {
+            var addReferenceBtn = document.querySelector('.add-reference-btn');
+            var addReferenceDropdown = document.querySelector('.add-reference-dropdown');
+            var promptReferenceUpload = document.getElementById('promptReferenceUpload');
+            var relatedMaterialModal = document.getElementById('relatedMaterialModal');
+            var materialItems = document.querySelectorAll('.material-item');
+            var selectedCount = document.getElementById('selectedCount');
+            var cancelMaterialBtn = document.getElementById('cancelMaterialBtn');
+            var confirmMaterialBtn = document.getElementById('confirmMaterialBtn');
+            var closeMaterialModal = relatedMaterialModal.querySelector('.close');
+            
+            if (addReferenceBtn && addReferenceDropdown) {
+                addReferenceBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    if (addReferenceDropdown.style.display === 'block') {
+                        addReferenceDropdown.style.display = 'none';
+                    } else {
+                        addReferenceDropdown.style.display = 'block';
+                    }
+                };
+                
+                document.addEventListener('click', function() {
+                    addReferenceDropdown.style.display = 'none';
+                });
+                
+                var referenceOptions = document.querySelectorAll('.add-reference-option');
+                referenceOptions.forEach(function(option) {
+                    option.onclick = function() {
+                        var type = this.getAttribute('data-type');
+                        if (type === 'local') {
+                            promptReferenceUpload.click();
+                        } else if (type === 'related') {
+                            relatedMaterialModal.style.display = 'block';
+                        }
+                        addReferenceDropdown.style.display = 'none';
+                    };
+                });
+            }
+            
+            // 相关素材模态窗口功能
+            if (relatedMaterialModal) {
+                var selectedMaterials = [];
+                
+                materialItems.forEach(function(item) {
+                    item.onclick = function() {
+                        this.classList.toggle('selected');
+                        updateSelectedCount();
+                    };
+                });
+                
+                function updateSelectedCount() {
+                    selectedMaterials = document.querySelectorAll('.material-item.selected');
+                    selectedCount.textContent = selectedMaterials.length;
+                }
+                
+                if (closeMaterialModal) {
+                    closeMaterialModal.onclick = function() {
+                        relatedMaterialModal.style.display = 'none';
+                    };
+                }
+                
+                if (cancelMaterialBtn) {
+                    cancelMaterialBtn.onclick = function() {
+                        relatedMaterialModal.style.display = 'none';
+                    };
+                }
+                
+                if (confirmMaterialBtn) {
+                    confirmMaterialBtn.onclick = function() {
+                        alert('已选择 ' + selectedMaterials.length + ' 个素材');
+                        relatedMaterialModal.style.display = 'none';
+                    };
+                }
+                
+                window.onclick = function(event) {
+                    if (event.target === relatedMaterialModal) {
+                        relatedMaterialModal.style.display = 'none';
+                    }
+                };
+            }
+        });
+        
+        // 声音选择器功能
+        document.addEventListener('DOMContentLoaded', function() {
+            var voiceSelectors = document.querySelectorAll('.voice-selector');
+            
+            voiceSelectors.forEach(function(selector) {
+                var voiceSwitch = selector.querySelector('.voice-switch');
+                var voiceList = selector.querySelector('.voice-list');
+                var voicePreview = selector.querySelector('.voice-preview');
+                var voiceName = selector.querySelector('.voice-info .name');
+                var voiceDesc = selector.querySelector('.voice-info .desc');
+                
+                if (voiceSwitch && voiceList) {
+                    voiceSwitch.onclick = function(e) {
+                        e.stopPropagation();
+                        if (voiceList.style.display === 'block') {
+                            voiceList.style.display = 'none';
+                        } else {
+                            voiceList.style.display = 'block';
+                        }
+                    };
+                    
+                    if (voicePreview) {
+                        voicePreview.onclick = function(e) {
+                            if (e.target.classList.contains('voice-play-btn')) {
+                                return;
+                            }
+                            e.stopPropagation();
+                            if (voiceList.style.display === 'block') {
+                                voiceList.style.display = 'none';
+                            } else {
+                                voiceList.style.display = 'block';
+                            }
+                        };
+                    }
+                    
+                    var voiceItems = voiceList.querySelectorAll('.voice-item');
+                    voiceItems.forEach(function(item) {
+                        item.onmouseenter = function() {
+                            this.style.backgroundColor = '#f0f0f0';
+                        };
+                        
+                        item.onmouseleave = function() {
+                            this.style.backgroundColor = '';
+                        };
+                        
+                        item.onclick = function(e) {
+                            e.stopPropagation();
+                            var name = this.getAttribute('data-name');
+                            var desc = this.getAttribute('data-desc');
+                            
+                            if (voiceName && voiceDesc) {
+                                voiceName.textContent = name;
+                                voiceDesc.textContent = desc;
+                            }
+                            
+                            voiceList.style.display = 'none';
+                        };
+                        
+                        var playBtn = item.querySelector('.voice-item-play-btn');
+                        if (playBtn) {
+                            playBtn.onclick = function(e) {
+                                e.stopPropagation();
+                                alert('试听声音: ' + item.getAttribute('data-name'));
+                            };
+                        }
+                    });
+                }
+            });
+            
+            document.addEventListener('click', function() {
+                var allVoiceLists = document.querySelectorAll('.voice-list');
+                allVoiceLists.forEach(function(list) {
+                    list.style.display = 'none';
+                });
+            });
+            
+            var voicePlayBtns = document.querySelectorAll('.voice-play-btn');
+            voicePlayBtns.forEach(function(btn) {
+                btn.onclick = function(e) {
+                    e.stopPropagation();
+                    var selector = this.closest('.voice-selector');
+                    var voiceName = selector.querySelector('.voice-info .name');
+                    if (voiceName) {
+                        alert('试听声音: ' + voiceName.textContent);
+                    }
+                };
+            });
+        });
+    </script>
+</body>
+</html>
