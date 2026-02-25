@@ -4,7 +4,7 @@
 
 1. 访问 https://github.com 并登录您的账号
 2. 点击右上角的 "+" 按钮，选择 "New repository"
-3. 仓库名称：`kppt`（或您喜欢的名称）
+3. 仓库名称：`kppt`
 4. 选择 "Public" 或 "Private"
 5. **不要**勾选 "Initialize this repository with a README"
 6. 点击 "Create repository"
@@ -20,8 +20,8 @@ git add .
 # 提交更改
 git commit -m "Initial commit"
 
-# 添加远程仓库（将 YOUR_USERNAME 替换为您的 GitHub 用户名）
-git remote add origin https://github.com/YOUR_USERNAME/kppt.git
+# 添加远程仓库
+git remote add origin https://github.com/h15958037493-cell/kppt.git
 
 # 推送到 GitHub
 git branch -M main
@@ -43,10 +43,8 @@ git push -u origin main
 等待 1-2 分钟后，您的网站将可以通过以下链接访问：
 
 ```
-https://YOUR_USERNAME.github.io/kppt/
+https://h15958037493-cell.github.io/kppt/
 ```
-
-（将 YOUR_USERNAME 替换为您的 GitHub 用户名）
 
 ## 更新网站
 
